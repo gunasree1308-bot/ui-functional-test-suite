@@ -1,0 +1,16 @@
+id,module,title,priority,preconditions,steps,test_data,expected_result
+TC-LOGIN-01,Login,Valid user reaches the product list,High,Logged out,"Enter standard_user; enter secret_sauce; click Login",standard_user / secret_sauce,URL contains inventory.html and a product title is visible
+TC-LOGIN-02,Login,Locked user is rejected,High,Logged out,"Enter locked_out_user; enter secret_sauce; click Login",locked_out_user / secret_sauce,Stays on login and the error says the user is locked out
+TC-LOGIN-03,Login,Blank password is rejected,High,Logged out,"Enter standard_user; leave password empty; click Login",standard_user / empty password,Stays on login and the error says the password is required
+TC-LOGIN-04,Login,Blank username is rejected,Medium,Logged out,"Leave username empty; enter secret_sauce; click Login",empty username / secret_sauce,Stays on login and the error says the username is required
+TC-LOGIN-05,Login,Wrong password is rejected,High,Logged out,"Enter standard_user; enter not-the-password; click Login",standard_user / not-the-password,Stays on login and the error says the username and password do not match
+TC-INV-01,Inventory,Products are listed after login,High,Logged in as standard_user,Read the product list,standard_user,More than one product is shown with a title a price and Add to cart
+TC-INV-02,Inventory,Sort control changes order,Medium,On the product list,Note the first title; choose Name Z to A; read the first title again,sort=Name (Z to A),The first title changes and the session stays logged in
+TC-INV-03,Inventory,Adding one item updates the badge,High,On the product list,Click Add to cart on Sauce Labs Backpack,Sauce Labs Backpack,Badge shows 1 and the button says Remove
+TC-INV-04,Inventory,Removing the item clears the badge,High,Backpack is in the cart,Click Remove on Sauce Labs Backpack,Sauce Labs Backpack,Badge is gone and the button says Add to cart
+TC-CART-01,Cart,Cart lists the added item,High,Backpack was added,Click the cart icon,Sauce Labs Backpack,Cart lists Sauce Labs Backpack once
+TC-CART-02,Cart,Continue shopping returns to the list,Low,Cart is open with the backpack,Click Continue Shopping,Sauce Labs Backpack,Product list is shown and the badge still shows 1
+TC-CO-01,Checkout,Checkout finishes with a confirmation,High,Backpack is in the cart,"Click Checkout; enter Guna S 560001; Continue; Finish",Guna / S / 560001,Confirmation thanks the shopper and the badge is gone
+TC-CO-02,Checkout,Missing first name blocks checkout,High,Backpack is in the cart,"Click Checkout; leave first name empty; enter S and 560001; Continue",last name S / postal 560001,Overview does not open and first name is required
+TC-CO-03,Checkout,Missing postal code blocks checkout,High,Backpack is in the cart,"Click Checkout; enter Guna and S; leave postal code empty; Continue",Guna / S / empty postal,Overview does not open and postal code is required
+TC-CO-04,Checkout,Cancel returns to the cart,Medium,On the checkout information step,Click Cancel,Sauce Labs Backpack,Cart is shown and still lists the backpack
